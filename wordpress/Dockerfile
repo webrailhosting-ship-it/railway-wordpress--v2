@@ -15,3 +15,7 @@ RUN set -eux; \
     a2enconf servername; \
     apache2ctl -M; \
     apache2ctl configtest
+
+COPY --chmod=755 railway-entrypoint.sh /usr/local/bin/
+ENTRYPOINT ["railway-entrypoint.sh"]
+CMD ["apache2-foreground"]
